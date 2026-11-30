@@ -1,0 +1,496 @@
+
+/* GENERAL */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.involved-hero {
+    min-height: 480px;
+    background: linear-gradient(120deg, #123f2c, #287b50);
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-label,
+.section-label {
+    color: #70c995;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero-content h1 span {
+    color: #83d9a5;
+}
+
+.hero-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 650px;
+    color: #e2eee6;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: #71c990;
+    color: #123f2c;
+}
+
+.secondary-btn {
+    border: 1px solid white;
+    color: black;
+}
+
+.primary-btn:hover {
+    background: white;
+}
+
+.secondary-btn:hover {
+    background: white;
+    color: #155d3a;
+}
+
+
+/* WAYS TO GET INVOLVED */
+
+.ways-section {
+    padding: 75px 8%;
+    background: #f5f9f5;
+}
+
+.involved-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.involved-heading span {
+    color: #218653;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.involved-heading h2 {
+    color: #155d3a;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.involved-heading p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.ways-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.way-card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 12px;
+    border-bottom: 4px solid #65b982;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.way-card:hover {
+    transform: translateY(-7px);
+}
+
+.way-icon {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.way-card h3 {
+    color: #155d3a;
+    margin-bottom: 12px;
+}
+
+.way-card p {
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.way-card a {
+    color: #218653;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/* DONATION SECTION */
+
+.donation-section {
+    padding: 85px 8%;
+    background: white;
+}
+
+.donation-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.donation-info h2 {
+    color: #155d3a;
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.donation-info p {
+    color: #666;
+    line-height: 1.8;
+}
+
+.donation-info ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 25px;
+}
+
+.donation-info li {
+    margin: 15px 0;
+    color: #347c50;
+    font-weight: bold;
+}
+
+.donation-box {
+    background: #f3f8f3;
+    padding: 35px;
+    border-radius: 15px;
+}
+
+.donation-box h3 {
+    color: #155d3a;
+    font-size: 24px;
+}
+
+.donation-box p {
+    color: #666;
+    margin: 10px 0 25px;
+}
+
+.amount-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.amount-options label {
+    cursor: pointer;
+}
+
+.amount-options input {
+    position: absolute;
+    opacity: 0;
+}
+
+.amount-options span {
+    display: block;
+    padding: 15px;
+    background: white;
+    border: 1px solid #cbdccb;
+    border-radius: 7px;
+    text-align: center;
+    color: #155d3a;
+    font-weight: bold;
+}
+
+.amount-options input:checked + span {
+    background: #218653;
+    color: white;
+    border-color: #218653;
+}
+
+.amount-options input:focus-visible + span {
+    outline: 3px solid #155d3a;
+    outline-offset: 3px;
+}
+
+.donation-box input[type="number"] {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin: 10px 0 20px;
+}
+
+.donation-box form > label {
+    font-weight: bold;
+    color: #333;
+}
+
+.donate-btn {
+    width: 100%;
+    padding: 14px;
+    background: #218653;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.donate-btn:hover {
+    background: #155d3a;
+}
+
+.donation-box small {
+    display: block;
+    text-align: center;
+    color: #777;
+    margin-top: 15px;
+}
+
+
+/* VOLUNTEER SECTION */
+
+.volunteer-section {
+    background: #f2f7f2;
+    padding: 85px 8%;
+}
+
+.volunteer-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.volunteer-heading h2 {
+    color: #155d3a;
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.volunteer-heading p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.volunteer-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    max-width: 1100px;
+    margin: auto;
+    align-items: start;
+}
+
+.volunteer-message {
+    background: #155d3a;
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+}
+
+.volunteer-message h3 {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.volunteer-message > p {
+    color: #dcebe0;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.volunteer-benefit {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.volunteer-benefit span {
+    background: #71c990;
+    color: #155d3a;
+    padding: 12px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.volunteer-benefit p {
+    color: white;
+}
+
+.volunteer-form-box {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.volunteer-form-box h3 {
+    color: #155d3a;
+    font-size: 24px;
+}
+
+.volunteer-form-box > p {
+    color: #777;
+    margin: 10px 0 25px;
+}
+
+.volunteer-form-box form {
+    display: flex;
+    flex-direction: column;
+}
+
+.volunteer-form-box label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.volunteer-form-box input,
+.volunteer-form-box select,
+.volunteer-form-box textarea {
+    padding: 13px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 100%;
+    font-family: Arial, sans-serif;
+}
+
+.volunteer-form-box textarea {
+    resize: vertical;
+}
+
+.volunteer-btn {
+    background: #218653;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.volunteer-btn:hover {
+    background: #155d3a;
+}
+
+
+/* FINAL CALL TO ACTION */
+
+.final-cta {
+    text-align: center;
+    padding: 70px 20px;
+    background: #155d3a;
+    color: white;
+}
+
+.final-cta h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.final-cta p {
+    color: #dcebe0;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .ways-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .donation-content,
+    .volunteer-container {
+        grid-template-columns: 1fr;
+    }
+
+    .involved-hero {
+        padding: 70px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .ways-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons a {
+        text-align: center;
+    }
+
+    .donation-section,
+    .volunteer-section,
+    .ways-section {
+        padding: 55px 5%;
+    }
+
+    .donation-box,
+    .volunteer-form-box,
+    .volunteer-message {
+        padding: 25px 20px;
+    }
+
+    .involved-heading h2,
+    .volunteer-heading h2 {
+        font-size: 27px;
+    }
+
+    .final-cta h2 {
+        font-size: 26px;
+    }
+
+}

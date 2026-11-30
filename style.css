@@ -20,6 +20,10 @@ a {
 
 /* Navigation */
 
+.nav-responsive{
+    display: none;
+}
+
 .navbar {
     background-color: #ffffff;
     display: flex;
@@ -30,6 +34,40 @@ a {
     position: sticky;
     top: 0;
     z-index: 1000;
+}
+
+.dropdown {
+  position: relative;
+  display: none;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color:  #3d8122;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 20px 20px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropbtn{
+    padding: 13px;
+    border-radius: 16px;
 }
 
 .logo {
@@ -80,9 +118,11 @@ a {
     display: flex;
     align-items: center;
     padding: 80px 8%;
-    background:
-        linear-gradient(rgba(20, 60, 35, 0.65), rgba(20, 60, 35, 0.65)),
-        url("../images/hero.jpg") center/cover;
+    background-color: #3d8122;
+}
+
+.hero-img{
+    
 }
 
 .hero-content {
@@ -408,6 +448,10 @@ footer {
 
 
 @media (max-width: 768px) {
+    .dropdown {
+  position: relative;
+  display: inline-block;
+}
 
     .navbar {
         flex-wrap: wrap;
@@ -415,6 +459,7 @@ footer {
     }
 
     .nav-links {
+        display: none;
         order: 3;
         width: 100%;
         justify-content: center;
@@ -471,3 +516,4 @@ footer {
     }
 
 }
+

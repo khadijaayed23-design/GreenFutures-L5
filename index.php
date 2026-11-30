@@ -18,12 +18,25 @@
             <ul class="nav-links">
                 <li><a href="index.php">Home</a></li>
                 <li><a href="about.php">About Renewable Energy</a></li>
-                <li><a href="involved.php">Get Involved</a></li>
-                <li><a href="contact.php">Contact Us</a></li>
-                <li><a href="news.php">Latest News</a></li>
+                <li><a href="get_involved.php">Get_Involved</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+                <li><a href="index.php #contact">Latest News</a></li>
                 <li><a href="policy.php">Policy Advocacy</a></li>
                 <li><a href="resources.php">Resources</a></li>
             </ul>
+
+            <div class="dropdown">
+  <button class="dropbtn">Menu</button>
+  <div class="dropdown-content">
+                <a href="index.php">Home</a></li>
+                <a href="about.php">About Renewable Energy</a>
+                <a href="get_involved.php">Get_Involved</a>
+                <a href="contact.php">Contact Us</a>
+                <a href="news.php">Latest News</a>
+                <a href="policy.php">Policy Advocacy</a>
+                <a href="resources.php">Resources</a>
+  </div>
+</div>
 
             <button class="join-btn" onclick="openJoinForm()">Join Us</button>
         </nav>
@@ -50,6 +63,10 @@
             </div>
         </div>
 
+        <div class="hero-img">
+            <img src="" alt="">
+        </div>
+
     </section>
 
 
@@ -67,6 +84,7 @@
         <div class="intro-cards">
 
             <div class="info-card">
+                <img src="image.png" alt="" width="">
                 <h3>Clean Energy</h3>
                 <p>
                     Renewable energy sources produce cleaner energy and can
@@ -75,6 +93,8 @@
             </div>
 
             <div class="info-card">
+         <img src="image copy.png" alt="" width="">
+
                 <h3>Protect Our Planet</h3>
                 <p>
                     Sustainable energy solutions can help reduce environmental
@@ -83,6 +103,8 @@
             </div>
 
             <div class="info-card">
+               <img src="image copy 2.png" alt="" width="">
+
                 <h3>Take Action</h3>
                 <p>
                     Everyone can contribute to a greener future by learning
@@ -106,7 +128,7 @@
         <div class="carousel">
 
             <div class="slide active">
-                <img src="images/solar.jpg" alt="Solar energy project">
+                <img src="image copy 3.png" alt="" width="">
 
                 <div class="slide-text">
                     <h3>Solar Energy</h3>
@@ -117,7 +139,7 @@
             </div>
 
             <div class="slide">
-                <img src="images/wind.jpg" alt="Wind energy project">
+                <img src="image copy 4.png" alt="" width="">
 
                 <div class="slide-text">
                     <h3>Wind Energy</h3>
@@ -128,7 +150,7 @@
             </div>
 
             <div class="slide">
-                <img src="images/hydro.jpg" alt="Hydropower project">
+                <img src="image copy 5.png" alt="" width="">
 
                 <div class="slide-text">
                     <h3>Hydropower</h3>
@@ -201,6 +223,163 @@
 
     </div>
 
+<section class="contact" id="contact">
+  <h2>Contact Us</h2>
+  <p>Have questions or suggestions? We'd love to hear from you!</p>
+
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message" rows="5" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<section class="contact" id="contact">
+<style>
+
+    html {
+  scroll-behavior: smooth;
+}
+.contact {
+  background-color: #f0f7ff;
+  padding: 40px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.contact h2 {
+  color: #164b78;
+  font-size: 30px;
+}
+
+.contact p {
+  color: #555;
+}
+
+.contact form {
+  max-width: 450px;
+  margin: auto;
+}
+
+.contact input,
+.contact textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #b5cde0;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.contact button {
+  background-color: #164b78;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.contact button:hover {
+  background-color: #267bb5;
+}
+</style>
+
+<section class="latest-news">
+  <h2>Latest News</h2>
+  <p>Discover the latest updates in renewable energy and sustainability.</p>
+
+  <div class="news-container">
+
+    <div class="news-card">
+      <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600" alt="Solar panels">
+      <h3>Solar Energy Growth</h3>
+      <p>Solar energy continues to grow as more countries invest in clean and sustainable power.</p>
+      <a href="https://www.iea.org/energy-system/renewables/solar-pv" target="_blank">Read More</a>
+    </div>
+
+    <div class="news-card">
+      <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600" alt="Wind turbines">
+      <h3>Wind Energy Development</h3>
+      <p>Wind power is becoming an important source of renewable electricity around the world.</p>
+      <a href="https://www.iea.org/energy-system/renewables/wind" target="_blank">Read More</a>
+    </div>
+
+    <div class="news-card">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600" alt="Green forest">
+      <h3>Protecting Our Planet</h3>
+      <p>Environmental protection and sustainable solutions help create a greener future.</p>
+      <a href="https://www.unep.org/" target="_blank">Read More</a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.latest-news {
+  padding: 40px 20px;
+  text-align: center;
+  background: #f0f7ff;
+  font-family: Arial, sans-serif;
+}
+
+.latest-news h2 {
+  color: #164b78;
+  font-size: 30px;
+}
+
+.latest-news > p {
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.news-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.news-card {
+  background: white;
+  width: 280px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.news-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.news-card h3 {
+  color: #164b78;
+  padding: 0 15px;
+}
+
+.news-card p {
+  color: #555;
+  padding: 0 15px;
+  line-height: 1.5;
+}
+
+.news-card a {
+  display: inline-block;
+  margin: 10px 15px 20px;
+  color: #267bb5;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.news-card a:hover {
+  text-decoration: underline;
+}
+</style>
+
 
     <!-- Footer -->
     <footer>
@@ -237,89 +416,7 @@
 
     </footer>
 
-    <script src="js/script.js"></script>
-
-<?php
-$a=15;
-$b=30;
-$total= $a+$b; 
-Print "<h1>$total</h1>";
-?>
-<?php
-$heading ="\"computer science\"";
-echo $heading;
-?>
-
-<?php
-echo "1" + "2";
-?>
-
-<?php
-
-$foo =4;
-// if(($foo > 0) && ($foo <=5)){echo "foo is grater than 0 and less than 5"}
-
-if ($foo > 0){
-    echo "foo is greater then zero";
-}
-
-
-
-?>
-
-
-<?php
-
-$count=0;  
-
-while ($count<3)
-{
-Print  " hello PHP. ";
-$count += 1 ;
-
-}
-
-?>
-
-<?php
-for ($i=1;   $i <=5; $i++ )
-{
-
-echo " Hello world ! <br />";
-
-}
-
-?>
-
-<?php
-// same code but diff languages 
-for ($i=5;   $i >0; $i-- )
-
-{
-echo " Hello ! <br />";
-
-}
-
-
-?>
-
-<?php
-$khadija_array =array ("my first item","my second item", "my third item");
-echo $khadija_array [2];
-
-?>
-
-<?php
-
-$khadija_array =array (1,2,3,);
-foreach ($khadija_array as $value){
-    $value =$value *2;
-    echo" $value <br/>";
-}
-
-
-?>
-
+    <script src="script.js"></script>
 
 </body>
 </html>
