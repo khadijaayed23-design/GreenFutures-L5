@@ -20,7 +20,7 @@
                 <li><a href="about.php">About Renewable Energy</a></li>
                 <li><a href="get_involved.php">Get_Involved</a></li>
                 <li><a href="#contact">Contact Us</a></li>
-                <li><a href="index.php #contact">Latest News</a></li>
+                <li><a href="index.php#contact">Latest News</a></li>
                 <li><a href="policy.php">Policy Advocacy</a></li>
                 <li><a href="resources.php">Resources</a></li>
             </ul>
@@ -222,17 +222,45 @@
         
 
     </div>
-
+  
 <section class="contact" id="contact">
   <h2>Contact Us</h2>
   <p>Have questions or suggestions? We'd love to hear from you!</p>
 
-  <form>
-    <input type="text" placeholder="Your Name" required>
-    <input type="email" placeholder="Your Email" required>
-    <textarea placeholder="Your Message" rows="5" required></textarea>
+  <form method="post">
+
+    <label for="contact-name">Name</label>
+    <input
+      type="text"
+      id="contact-name"
+      name="name"
+      placeholder="Your Name"
+      required
+    >
+
+    <label for="contact-email">Email</label>
+    <input
+      type="email"
+      id="contact-email"
+      name="email"
+      placeholder="Your Email"
+      required
+    >
+
+    <label for="contact-message">Message</label>
+    <textarea
+      id="contact-message"
+      name="message"
+      placeholder="Your Message"
+      rows="5"
+      required
+    ></textarea>
+
     <button type="submit">Send Message</button>
+
   </form>
+</section>
+
 </section>
 
 <section class="contact" id="contact">

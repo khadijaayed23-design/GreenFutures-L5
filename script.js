@@ -83,3 +83,44 @@ setInterval(function() {
     showSlide(currentSlide);
 
 }, 5000);
+
+
+const donationForm = document.getElementById("donationForm");
+
+if (donationForm) {
+    donationForm.addEventListener("submit", function(event) {
+
+        const selectedAmount = document.querySelector(
+            'input[name="donation_amount"]:checked'
+        );
+
+        const customAmount = document.getElementById("customAmount");
+
+        const customValue = Number(customAmount.value);
+
+        // Check that the visitor selected one option
+        // or entered a custom amount.
+
+        if (!selectedAmount && customAmount.value.trim() === "") {
+            event.preventDefault();
+            alert("Please select or enter a donation amount.");
+            return;
+        }
+
+        // Check that the custom amount is valid.
+        if (customAmount.value.trim() !== "" &&
+            (!Number.isFinite(customValue) || customValue <= 0)) {
+            event.preventDefault();
+            alert("Please enter a valid donation amount.");
+            return;
+        }
+
+        // Prevent visitors from choosing both options.
+        if (selectedAmount && customAmount.value.trim() !== "") {
+            event.preventDefault();
+            alert("Please choose either a preset amount or a custom amount, not both.");
+            return;
+        }
+
+    });
+}

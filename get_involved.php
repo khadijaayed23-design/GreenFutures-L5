@@ -27,7 +27,7 @@ session_start();
                 <li><a href="index.php">Home</a></li>
                 <li><a href="about.php">About Renewable Energy</a></li>
                 <li><a href="get_involved.php">Get Involved</a></li>
-                <li><a href="index.php #contact">Contact Us</a></li>
+                <li><a href="index.php#contact">Contact Us</a></li>
                 <li><a href="news.php">Latest News</a></li>
                 <li><a href="policy.php">Policy Advocacy</a></li>
                 <li><a href="resources.php">Resources</a></li>
@@ -158,7 +158,7 @@ session_start();
             </div>
 
 
-            <div class="donation-box">
+            <!-- <div class="donation-box">
 
                 <h3>Make Your Contribution</h3>
 
@@ -208,7 +208,49 @@ session_start();
 
                 </form>
 
-            </div>
+            </div> -->
+
+
+            <form id="donationForm" action="#" method="post">
+
+    <h2>Make a Donation</h2>
+
+    <p>Choose your donation amount:</p>
+
+    <div class="donation-options">
+        <label>
+            <input type="radio" name="donation_amount"
+                   value="100">
+            100 EGP
+        </label>
+
+        <label>
+            <input type="radio" name="donation_amount"
+                   value="250">
+            250 EGP
+        </label>
+
+        <label>
+            <input type="radio" name="donation_amount"
+                   value="500">
+            500 EGP
+        </label>
+    </div>
+
+    <p>Or enter a custom amount:</p>
+
+    <input
+        type="number"
+        id="customAmount"
+        name="custom_amount"
+        placeholder="Enter amount in EGP"
+        min="1"
+        step="1"
+    >
+
+    <button type="submit">Donate Now</button>
+
+</form>
 
         </div>
 

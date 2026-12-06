@@ -19,7 +19,7 @@
                 <li><a href="index.php">Home</a></li>
                 <li><a href="about.php">About Renewable Energy</a></li>
                 <li><a href="get_involved.php">Get Involved</a></li>
-                <li><a href="index.php #contact">Contact Us</a></li>
+                <li><a href="index.php#contact">Contact Us</a></li>
                 <li><a href="news.php">Latest News</a></li>
                 <li><a href="policy.php">Policy Advocacy</a></li>
                 <li><a href="resources.php">Resources</a></li>
@@ -56,32 +56,32 @@
         <div class="intro-cards">
 
             <div class="info-card">
-         <img src="image.png" alt="" width="">
+         <img src="solar.png" alt="" width="">
 
-                <h3>Clean Energy</h3>
+                <h3>Solar Power</h3>
                 <p>
-                    Renewable energy sources produce cleaner energy and can
-                    reduce dependence on fossil fuels.
+                   Solar panels capture sunlight and convert it into electricity, 
+                   providing clean energy and reducing the need for fossil fuels.
                 </p>
             </div>
 
             <div class="info-card">
-                <img src="image copy.png" alt="" width="">
+                <img src="wind.jpg" alt="" width="">
 
-                <h3>Protect Our Planet</h3>
+                <h3>Wind Power</h3>
                 <p>
-                    Sustainable energy solutions can help reduce environmental
-                    damage and support a healthier planet.
+                    Wind turbines use moving air to generate electricity, 
+                    offering a clean alternative to traditional energy sources.
                 </p>
             </div>
 
             <div class="info-card">
-                     <img src="image copy 2.png" alt="" width="">
+                     <img src="hydro.jpeg" alt="" width="">
 
-                <h3>Take Action</h3>
+                <h3>Hydroelectric Power</h3>
                 <p>
-                    Everyone can contribute to a greener future by learning
-                    about renewable energy and supporting sustainable solutions.
+                    Hydropower uses flowing water to turn turbines and generate electricity, 
+                    helping reduce dependence on coal and oil.
                 </p>
             </div>
 
