@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | GreenFutures</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eaf5ed;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-container {
+            background: white;
+            width: 350px;
+            max-width: 90%;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+
+        .login-container h1 {
+            color: #164b35;
+        }
+
+        .login-container p {
+            color: #666;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 13px;
+            background: #26734d;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .login-container button:hover {
+            background: #164b35;
+        }
+
+        .login-container a {
+            color: #26734d;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <h1>GreenFutures</h1>
+        <h2>Welcome Back!</h2>
+        <p>Login to your account</p>
+
+        <form action="login.php" method="POST">
+
+            <input type="email"
+                   name="email"
+                   placeholder="Email Address"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Password"
+                   required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p>Don't have an account?
+            <a href="register.php">Register here</a>
+        </p>
+
+        <a href="index.php">Back to Home</a>
+
+    </div>
+
+</body>
+</html>

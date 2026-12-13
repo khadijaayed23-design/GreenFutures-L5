@@ -23,6 +23,7 @@
                 <li><a href="index.php#contact">Latest News</a></li>
                 <li><a href="policy.php">Policy Advocacy</a></li>
                 <li><a href="resources.php">Resources</a></li>
+                <li><a href="login.html">Log In</a></li>
             </ul>
 
             <div class="dropdown">
@@ -35,13 +36,13 @@
                 <a href="news.php">Latest News</a>
                 <a href="policy.php">Policy Advocacy</a>
                 <a href="resources.php">Resources</a>
+                <a href="login.html">Log In</a>
   </div>
 </div>
 
             <button class="join-btn" onclick="openJoinForm()">Join Us</button>
         </nav>
     </header>
-
 
     <!-- Hero Section -->
     <section class="hero">
@@ -186,7 +187,7 @@
 
             <p>Join our community and support a greener future.</p>
 
-            <form>
+            <form action= "register.php" method="post">
 
                 <label for="firstName">First Name</label>
                 <input type="text" id="firstName" name="firstName" required>
