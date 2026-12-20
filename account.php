@@ -1,0 +1,204 @@
+<?php
+
+session_start();
+
+header('Cache-Control: no-store');
+
+// Protect the account page
+if (!isset($_SESSION['visitor_id'])) {
+
+    header('Location: login.html');
+    exit;
+
+}
+
+try {
+
+    // Connect to the database
+    require __DIR__ . '/db.php';
+
+    // Retrieve the logged-in visitor
+    $statement = $db->prepare(
+        'SELECT first_name, last_name, email
+         FROM visitors
+         WHERE id = :id'
+    );
+
+    $statement->execute([
+        'id' => $_SESSION['visitor_id']
+    ]);
+
+    $visitor = $statement->fetch(PDO::FETCH_ASSOC);
+
+} catch (PDOException $error) {
+
+    error_log($error->getMessage());
+
+    http_response_code(500);
+
+    exit('Unable to load your account. Please try again.');
+}
+
+// Check whether the account still exists
+if (!$visitor) {
+
+    $_SESSION = [];
+
+    session_destroy();
+
+    header('Location: login.html');
+    exit;
+
+}
+
+// Display information safely
+function escapeHtml(string $value): string {
+
+    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+
+}
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | GreenFutures</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .account-section {
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 35px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .account-section h1 {
+            color: #245c3a;
+            text-align: center;
+        }
+
+        .account-description {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .account-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .account-form input {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .account-form button {
+            padding: 13px;
+            background: #245c3a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .account-form button:hover {
+            background: #36794d;
+        }
+
+        .account-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 12px;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .account-icon svg {
+            width: 25px;
+            height: 25px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .account-icon:hover {
+            color: #4caf50;
+        }
+
+        .account-note {
+            margin-top: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+<main>
+    <section class="account-section">
+
+        <h1>Welcome, <?= escapeHtml($visitor['first_name']) ?>!</h1>
+
+        <p class="account-description">
+            Welcome to GreenFutures! 
+            Enter your details to manage your account.
+        </p>
+
+        <form class="account-form" id="accountForm">
+
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName"
+                   name="first_name" placeholder="Enter your first name"
+                   required value="<?= escapeHtml($visitor['first_name']) ?>">
+
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName"
+                   name="last_name" placeholder="Enter your last name"
+                   required value="<?= escapeHtml($visitor['last_name']) ?>">
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                   name="email" placeholder="Enter your email"
+                   required value="<?= escapeHtml($visitor['email']) ?>">
+
+            <button type="submit">Save Information</button>
+
+            <p id="accountMessage" aria-live="polite"></p>
+
+        </form>
+
+        <p class="account-note">
+            Want to sign in? <a href="login.html">Log In</a>
+        </p>
+
+    </section>
+</main>
+
+<script>
+    document.getElementById("accountForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        document.getElementById("accountMessage").textContent =
+            "This is a demonstration form. Connect a database to save your information.";
+    });
+</script>
+
+</body>
+</html>

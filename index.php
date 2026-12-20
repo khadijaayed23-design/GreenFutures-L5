@@ -24,6 +24,14 @@
                 <li><a href="policy.php">Policy Advocacy</a></li>
                 <li><a href="resources.php">Resources</a></li>
                 <li><a href="login.html">Log In</a></li>
+                <li>
+    <a href="account.php" class="account-icon" title="My Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5"></circle>
+            <path d="M4.8 20c.8-3.5 3.2-5.4 7.2-5.4s6.4 1.9 7.2 5.4"></path>
+        </svg>
+    </a>
+</li>
             </ul>
 
             <div class="dropdown">
