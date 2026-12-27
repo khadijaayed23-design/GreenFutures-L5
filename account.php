@@ -7,12 +7,14 @@ header('Cache-Control: no-store');
 
 // Protect the account page
 if (!isset($_SESSION['visitor_id'])) {
-
     header('Location: login.html');
     exit;
-
 }
 
+$_SESSION['update_token'] ??= bin2hex(random_bytes(32));
+$message = $_SESSION['account_message'] ?? '';
+
+unset($_SESSION['account_message']);
 try {
 
     // Connect to the database
@@ -233,8 +235,17 @@ function escapeHtml(string $value): string {
             Enter your details to manage your account.
         </p>
 
-        <form class="account-form" id="accountForm">
-
+<form
+    class="account-form"
+    id="accountForm"
+    action="update_account.php"
+    method="post"
+>
+<input
+    type="hidden"
+    name="update_token"
+    value="<?= $_SESSION['update_token'] ?>"
+>
             <label for="firstName">First Name</label>
             <input type="text" id="firstName"
                    name="first_name" placeholder="Enter your first name"
@@ -252,7 +263,15 @@ function escapeHtml(string $value): string {
 
             <button type="submit">Save Information</button>
 
-            <p id="accountMessage" aria-live="polite"></p>
+<?php if ($message !== ''): ?>
+
+    <p class="update-message" role="status">
+
+        <?= escapeHtml($message) ?>
+
+    </p>
+
+<?php endif; ?>
 
         </form>
 
@@ -272,15 +291,6 @@ function escapeHtml(string $value): string {
 
     </section>
 </main>
-
-<script>
-    document.getElementById("accountForm").addEventListener("submit", function(event) {
-        event.preventDefault();
-
-        document.getElementById("accountMessage").textContent =
-            "This is a demonstration form. Connect a database to save your information.";
-    });
-</script>
 
 </body>
 </html>
