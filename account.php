@@ -18,12 +18,11 @@ try {
     // Connect to the database
     require __DIR__ . '/db.php';
 
-    // Retrieve the logged-in visitor
     $statement = $db->prepare(
-        'SELECT first_name, last_name, email
-         FROM visitors
-         WHERE id = :id'
-    );
+    'SELECT visitor_number, first_name, last_name, email
+     FROM visitors
+     WHERE id = :id'
+);
 
     $statement->execute([
         'id' => $_SESSION['visitor_id']
@@ -222,7 +221,13 @@ function escapeHtml(string $value): string {
     <section class="account-section">
 
         <h1>Welcome, <?= escapeHtml($visitor['first_name']) ?>!</h1>
+<p class="visitor-number">
 
+    <strong>Visitor ID:</strong>
+
+    <?= escapeHtml($visitor['visitor_number'] ?? 'Pending') ?>
+
+</p>
         <p class="account-description">
             Welcome to GreenFutures! 
             Enter your details to manage your account.

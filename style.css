@@ -1168,3 +1168,19 @@ textarea {
     outline: 3px solid #333;
     outline-offset: 3px;
 }
+.visitor-number {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    padding: 14px 20px;
+    border: 1px solid #a5d6a7;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 1px;
+    margin: 20px 0;
+}
+
+.visitor-number strong {
+    margin-right: 8px;
+}
