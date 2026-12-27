@@ -1,3 +1,10 @@
+<?php
+
+session_start();
+
+$loggedIn = isset($_SESSION['visitor_id']);
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,32 +21,70 @@
     <header>
         <nav class="navbar">
             <div class="logo">Green<span>Futures</span></div>
+            
 
             <ul class="nav-links">
                 <li><a href="index.php">Home</a></li>
                 <li><a href="about.php">About Renewable Energy</a></li>
-                <li><a href="get_involved.php">Get Involved</a></li>
-                <li><a href="index.php#contact">Contact Us</a></li>
-                <li><a href="news.php">Latest News</a></li>
+                <li><a href="get_involved.php">Get_Involved</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+                <li><a href="index.php#contact">Latest News</a></li>
                 <li><a href="policy.php">Policy Advocacy</a></li>
                 <li><a href="resources.php">Resources</a></li>
+<?php if ($loggedIn): ?>
+
+    <li>
+        <a href="account.php">My Account</a>
+    </li>
+
+<?php else: ?>
+
+    <li>
+        <a href="login.html">Log In</a>
+    </li>
+
+<?php endif; ?>
+
+                <!-- <li>
+    <a href="account.php" class="account-icon" title="My Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5"></circle>
+            <path d="M4.8 20c.8-3.5 3.2-5.4 7.2-5.4s6.4 1.9 7.2 5.4"></path>
+        </svg>
+    </a>
+</li> -->
             </ul>
+
             <div class="dropdown">
-    <button class="dropbtn">Menu ▼</button>
+  <button class="dropbtn">Menu</button>
+  <div class="dropdown-content">
+                <a href="index.php">Home</a></li>
+                <a href="about.php">About Renewable Energy</a>
+                <a href="get_involved.php">Get_Involved</a>
+                <a href="contact.php">Contact Us</a>
+                <a href="news.php">Latest News</a>
+                <a href="policy.php">Policy Advocacy</a>
+                <a href="resources.php">Resources</a>
+<?php if ($loggedIn): ?>
 
-    <div class="dropdown-content">
-        <a href="index.html">Home</a>
-        <a href="about.html">About Renewable Energy</a>
-        <a href="involved.html">Get Involved</a>
-        <a href="news.html">Latest News</a>
-        <a href="contact.html">Contact Us</a>
-    </div>
+    <a href="account.php">My Account</a>
+
+<?php else: ?>
+
+    <a href="login.html">Log In</a>
+
+<?php endif; ?>  </div>
 </div>
+<?php if (!$loggedIn): ?>
 
-            <button class="join-btn" onclick="openJoinForm()">Join Us</button>
+    <button class="join-btn" onclick="openJoinForm()">
+        Join Us
+    </button>
+
+<?php endif; ?>
+
         </nav>
     </header>
-
 
 
     <!-- Introduction -->
