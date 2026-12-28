@@ -4,6 +4,15 @@ session_start();
 
 $loggedIn = isset($_SESSION['visitor_id']);
 
+if ($loggedIn) {
+
+    $_SESSION['donation_token'] ??=
+        bin2hex(random_bytes(32));
+
+    $requestId = bin2hex(random_bytes(16));
+
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -256,46 +265,102 @@ $loggedIn = isset($_SESSION['visitor_id']);
             </div> -->
 
 
-            <form id="donationForm" action="#" method="post">
+           <?php if ($loggedIn): ?>
 
-    <h2>Make a Donation</h2>
-
-    <p>Choose your donation amount:</p>
-
-    <div class="donation-options">
-        <label>
-            <input type="radio" name="donation_amount"
-                   value="100">
-            100 EGP
-        </label>
-
-        <label>
-            <input type="radio" name="donation_amount"
-                   value="250">
-            250 EGP
-        </label>
-
-        <label>
-            <input type="radio" name="donation_amount"
-                   value="500">
-            500 EGP
-        </label>
-    </div>
-
-    <p>Or enter a custom amount:</p>
-
-    <input
-        type="number"
-        id="customAmount"
-        name="custom_amount"
-        placeholder="Enter amount in EGP"
-        min="1"
-        step="1"
+    <form
+        id="donationForm"
+        action="donate.php"
+        method="post"
+        data-donation
     >
 
-    <button type="submit">Donate Now</button>
+        <h2>Make a Donation</h2>
 
-</form>
+        <input
+            type="hidden"
+            name="donation_token"
+            value="<?= $_SESSION['donation_token'] ?>"
+        >
+
+        <input
+            type="hidden"
+            name="request_id"
+            value="<?= $requestId ?>"
+        >
+
+        <p>Choose your donation amount:</p>
+
+        <div class="donation-options">
+
+            <label>
+                <input
+                    type="radio"
+                    name="donation_amount"
+                    value="100"
+                >
+                100 EGP
+            </label>
+
+            <label>
+                <input
+                    type="radio"
+                    name="donation_amount"
+                    value="250"
+                >
+                250 EGP
+            </label>
+
+            <label>
+                <input
+                    type="radio"
+                    name="donation_amount"
+                    value="500"
+                >
+                500 EGP
+            </label>
+
+        </div>
+
+        <label for="customAmount">
+            Or enter a custom amount
+        </label>
+
+        <input
+            type="number"
+            id="customAmount"
+            name="custom_amount"
+            placeholder="Enter amount in EGP"
+            min="1"
+            max="99999999"
+            step="1"
+        >
+
+        <button type="submit">
+            Donate Now
+        </button>
+
+        <p
+            id="donation-feedback"
+            class="form-feedback"
+            aria-live="polite"
+        ></p>
+
+        <small>
+            This demonstration records sample donations
+            without processing payments.
+        </small>
+
+    </form>
+
+<?php else: ?>
+
+    <p>Please log in to make a donation.</p>
+
+    <a href="login.html" class="primary-btn">
+        Log In
+    </a>
+
+<?php endif; ?>
 
         </div>
 
@@ -482,7 +547,7 @@ $loggedIn = isset($_SESSION['visitor_id']);
 
 
     <script src="script.js"></script>
-
+    <script src="donation.js"></script>
 </body>
 </html>
 

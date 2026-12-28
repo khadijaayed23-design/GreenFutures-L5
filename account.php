@@ -12,6 +12,7 @@ if (!isset($_SESSION['visitor_id'])) {
 }
 
 $_SESSION['update_token'] ??= bin2hex(random_bytes(32));
+$_SESSION['delete_token'] ??= bin2hex(random_bytes(32));
 $message = $_SESSION['account_message'] ?? '';
 
 unset($_SESSION['account_message']);
@@ -274,6 +275,56 @@ function escapeHtml(string $value): string {
 <?php endif; ?>
 
         </form>
+        <section class="delete-section">
+
+    <h2>Delete Account</h2>
+
+    <p class="delete-warning">
+        Deleting your account will permanently remove
+        your profile information. This action cannot be undone.
+    </p>
+
+    <form action="delete_account.php" method="post">
+
+        <input
+            type="hidden"
+            name="delete_token"
+            value="<?= $_SESSION['delete_token'] ?>"
+        >
+
+        <label for="current-password">
+            Enter your current password
+        </label>
+
+        <input
+            type="password"
+            id="current-password"
+            name="current_password"
+            autocomplete="current-password"
+            required
+        >
+
+        <label class="delete-confirmation">
+
+            <input
+                type="checkbox"
+                name="confirm_delete"
+                value="yes"
+                required
+            >
+
+            I confirm that I want to permanently
+            delete my account.
+
+        </label>
+
+        <button type="submit" class="delete-btn">
+            Delete My Account
+        </button>
+
+    </form>
+
+</section>
 
         <form action="logout.php" method="post">
 
