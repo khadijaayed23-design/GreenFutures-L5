@@ -59,8 +59,7 @@ $db->commit();
 
 
     echo 'Registration successful.';
-echo 'Registration successful.';
-
+    
 echo '<br><br>';
 
 echo 'Your visitor number is: ' . $visitorNumber;

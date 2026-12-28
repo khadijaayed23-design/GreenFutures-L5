@@ -1,7 +1,15 @@
 // Join Us Pop-up
 
 function openJoinForm() {
-    document.getElementById("joinModal").style.display = "flex";
+
+    const modal = document.getElementById("joinModal");
+
+    if (modal) {
+        modal.style.display = "flex";
+    } else {
+        window.location.href = "index.php#join";
+    }
+
 }
 
 function closeJoinForm() {
@@ -33,14 +41,19 @@ function acceptCookies() {
 
 // Check if cookies were already accepted
 
-window.onload = function() {
+window.addEventListener("load", function () {
 
-    if (localStorage.getItem("cookiesAccepted") === "true") {
-        document.getElementById("cookieBox").style.display = "none";
+    const cookieBox =
+        document.getElementById("cookieBox");
+
+    if (
+        cookieBox &&
+        localStorage.getItem("cookiesAccepted") === "true"
+    ) {
+        cookieBox.style.display = "none";
     }
 
-};
-
+});
 
 // Renewable Energy Carousel
 
@@ -76,14 +89,15 @@ function changeSlide(direction) {
 
 // Automatically change slides every 5 seconds
 
-setInterval(function() {
+if (document.querySelectorAll(".slide").length > 1) {
 
-    currentSlide++;
+    setInterval(function () {
 
-    showSlide(currentSlide);
+        changeSlide(1);
 
-}, 5000);
+    }, 5000);
 
+}
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -311,3 +325,10 @@ document.addEventListener("DOMContentLoaded", function () {
 // }, 5000);
 
 });
+
+if (
+    window.location.hash === "#join" &&
+    document.getElementById("joinModal")
+) {
+    openJoinForm();
+}

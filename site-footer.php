@@ -11,7 +11,7 @@
             <a href="index.php">Home</a>
             <a href="about.php">About Us</a>
             <a href="get_involved.php">Get Involved</a>
-            <a href="index.php#resources">Resources</a>
+            <a href="resources.php">Resources</a>
         </div>
 
         <div>

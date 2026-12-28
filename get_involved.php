@@ -39,8 +39,8 @@ if ($loggedIn) {
                 <li><a href="index.php">Home</a></li>
                 <li><a href="about.php">About Renewable Energy</a></li>
                 <li><a href="get_involved.php">Get_Involved</a></li>
-                <li><a href="#contact">Contact Us</a></li>
-                <li><a href="index.php#contact">Latest News</a></li>
+                <li><a href="contact.php">Contact Us</a></li>
+                <li><a href="index.phpcontact.php">Latest News</a></li>
                 <li><a href="policy.php">Policy Advocacy</a></li>
                 <li><a href="resources.php">Resources</a></li>
 <?php if ($loggedIn): ?>
@@ -534,7 +534,7 @@ if ($loggedIn) {
 
             <div>
                 <h3>Legal</h3>
-                <a href="privacy.php">Privacy Policy</a>
+                <a href="legal.php#privacy">Privacy Policy</a>
             </div>
 
         </div>

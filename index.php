@@ -22,14 +22,14 @@ $loggedIn = isset($_SESSION['visitor_id']);
     <header>
         <nav class="navbar">
             <div class="logo">Green<span>Futures</span></div>
-            
+
 
             <ul class="nav-links">
                 <li><a href="index.php">Home</a></li>
                 <li><a href="about.php">About Renewable Energy</a></li>
                 <li><a href="get_involved.php">Get_Involved</a></li>
-                <li><a href="#contact">Contact Us</a></li>
-                <li><a href="index.php#contact">Latest News</a></li>
+                <li><a href="contact.php">Contact Us</a></li>
+                <li><a href="index.phpcontact.php">Latest News</a></li>
                 <li><a href="policy.php">Policy Advocacy</a></li>
                 <li><a href="resources.php">Resources</a></li>
 <?php if ($loggedIn): ?>
@@ -100,7 +100,7 @@ $loggedIn = isset($_SESSION['visitor_id']);
             </p>
 
             <div class="hero-buttons">
-                <a href="about.html" class="primary-btn">Learn More</a>
+                <a href="about.php" class="primary-btn">Learn More</a>
                <?php if (!$loggedIn): ?>
 
     <button class="secondary-btn" onclick="openJoinForm()">
