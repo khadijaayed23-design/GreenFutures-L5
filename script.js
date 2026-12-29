@@ -118,6 +118,42 @@ document.addEventListener("DOMContentLoaded", function () {
 
             menuToggle.textContent = isOpen ? "✕" : "☰";
 
+            
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+if (menuToggle && mainNav) {
+
+    menuToggle.addEventListener("click", function () {
+
+        const isOpen = mainNav.classList.toggle("menu-open");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    });
+
+    mainNav.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            mainNav.classList.remove("menu-open");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+            menuToggle.textContent = "☰";
+
+        });
+
+    });
+
+}
+
+
         });
 
         mainNav.querySelectorAll("a").forEach(function (link) {
@@ -332,3 +368,31 @@ if (
 ) {
     openJoinForm();
 }
+
+
+const cookieBox = document.getElementById("cookieBox");
+const acceptCookies = document.getElementById("acceptCookies");
+
+if (cookieBox && acceptCookies) {
+
+    try {
+        cookieBox.hidden =
+            localStorage.getItem("greenFuturesCookiesAccepted") === "yes";
+    } catch (error) {
+        cookieBox.hidden = false;
+    }
+
+    acceptCookies.addEventListener("click", function () {
+        try {
+            localStorage.setItem(
+                "greenFuturesCookiesAccepted",
+                "yes"
+            );
+        } catch (error) {
+            // Storage may be disabled.
+        }
+
+        cookieBox.hidden = true;
+    });
+}
+

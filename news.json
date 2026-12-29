@@ -1,0 +1,30 @@
+    {
+        "title": "GreenFutures Solar Energy Project",
+        "date": "2026-12-20",
+        "description": "GreenFutures is promoting solar energy as a clean and sustainable electricity source.",
+        "image": "images/solar.jpg",
+        "link": "https://www.iea.org/energy-system/renewables/solar-pv"
+    }
+    {
+        "title": "Wind Energy Development",
+        "date": "2026-12-15",
+        "description": "Wind energy continues to play an important role in the global transition to renewable electricity.",
+        "image": "images/wind.jpg",
+        "link": "https://www.iea.org/energy-system/renewables/wind"
+    },
+    {
+        "title": "Protecting Our Environment",
+        "date": "2026-12-10",
+        "description": "Supporting sustainable energy solutions can help protect the environment and reduce emissions.",
+        "image": "images/hydropower.jpg",
+        "link": "https://www.unep.org/"
+    }
+
+
+{
+    "title": "New GreenFutures Initiative",
+    "date": "2026-12-25",
+    "description": "GreenFutures announces a new initiative to encourage clean energy.",
+    "image": "images/solar.jpg",
+    "link": "https://www.unep.org/"
+}

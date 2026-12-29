@@ -86,6 +86,23 @@ $loggedIn = isset($_SESSION['visitor_id']);
 
         </nav>
     </header>
+ 
+<header class="main-header">
+
+    <a href="index.php" class="logo">
+        GreenFutures
+    </a>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="mainNav"
+            aria-expanded="false">
+        ☰
+    </button>
+
+
 
     <!-- Hero Section -->
     <section class="hero">
@@ -118,7 +135,7 @@ $loggedIn = isset($_SESSION['visitor_id']);
         </div>
 
         <div class="hero-img">
-            <img src="" alt="">
+            <img src="image copy 2.png" alt="">
         </div>
 
     </section>
@@ -275,6 +292,26 @@ $loggedIn = isset($_SESSION['visitor_id']);
         <button onclick="acceptCookies()">Accept</button>
         
 
+ 
+<div id="cookieBox" class="cookie-box" role="dialog"
+     aria-label="Cookie notification">
+
+    <p>
+        We use cookies and browser storage to support
+        website functionality and remember your preferences.
+    </p>
+
+    <a href="legal.php#cookies">
+        Read our Cookie Policy
+    </a>
+
+    <button type="button" id="acceptCookies">
+        Accept
+    </button>
+
+</div>
+
+
     </div>
   
 <section class="contact" id="contact">
@@ -368,11 +405,32 @@ $loggedIn = isset($_SESSION['visitor_id']);
 }
 </style>
 
-<section class="latest-news">
-  <h2>Latest News</h2>
-  <p>Discover the latest updates in renewable energy and sustainability.</p>
 
-  <div class="news-container">
+<section class="latest-news" id="news">
+
+    <h2>Latest News</h2>
+
+    <p>
+        Discover the latest GreenFutures projects and
+        renewable energy updates.
+    </p>
+
+    <div class="news-container">
+
+        <?php
+        require_once __DIR__ . '/includes/news-data.php';
+
+        displayNews(3);
+        ?>
+
+    </div>
+
+    <a href="news.php" class="primary-btn">
+        View All News
+    </a>
+
+</section>
+
 
     <div class="news-card">
       <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600" alt="Solar panels">
@@ -462,6 +520,80 @@ $loggedIn = isset($_SESSION['visitor_id']);
 }
 </style>
 
+<div class="footer-column social-column">
+
+    <h3>Follow GreenFutures</h3>
+
+    <p>Follow environmental organisations and renewable energy updates.</p>
+
+    <div class="social-links">
+
+        <a href="https://www.instagram.com/unep/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Visit United Nations Environment Programme on Instagram">
+            Instagram - UNEP
+        </a>
+
+        <a href="https://www.facebook.com/UNEP/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Visit UNEP on Facebook">
+            Facebook - UNEP
+        </a>
+
+        <a href="https://x.com/UNEP"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Visit UNEP on X">
+            X - UNEP
+        </a>
+
+        <a href="https://www.irena.org/"
+           target="_blank"
+           rel="noopener noreferrer">
+            International Renewable Energy Agency
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<section class="twitter-section" id="twitter-feed">
+
+    <h2>Environmental Updates on X</h2>
+
+    <p>
+        Follow environmental news and renewable energy updates.
+    </p>
+
+    <div class="twitter-container">
+
+        <a class="twitter-timeline"
+           data-height="500"
+           data-theme="light"
+           href="https://twitter.com/UNEP">
+            Posts by United Nations Environment Programme
+        </a>
+
+        <script async
+            src="https://platform.twitter.com/widgets.js"
+            charset="utf-8">
+        </script>
+
+    </div>
+
+    <a class="twitter-profile-button"
+       href="https://x.com/UNEP"
+       target="_blank"
+       rel="noopener noreferrer">
+        View UNEP on X
+    </a>
+
+</section>
+
 
     <!-- Footer -->
     <footer>
@@ -486,8 +618,17 @@ $loggedIn = isset($_SESSION['visitor_id']);
             </div>
 
             <div>
-                <h3>Legal</h3>
-                <a href="#">Privacy Policy</a>
+               
+<div class="footer-column">
+    <h3>Legal Information</h3>
+
+    <a href="legal.php#privacy">Privacy Policy</a>
+
+    <a href="legal.php#copyright">Copyright Policy</a>
+
+    <a href="legal.php#cookies">Cookie Policy</a>
+</div>
+
             </div>
 
         </div>
@@ -502,3 +643,42 @@ $loggedIn = isset($_SESSION['visitor_id']);
 
 </body>
 </html>
+
+<div class="footer-column social-column">
+
+    <h3>Follow GreenFutures</h3>
+
+    <p>Follow environmental organisations and renewable energy updates.</p>
+
+    <div class="social-links">
+
+        <a href="https://www.instagram.com/unep/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Visit United Nations Environment Programme on Instagram">
+            Instagram - UNEP
+        </a>
+
+        <a href="https://www.facebook.com/UNEP/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Visit UNEP on Facebook">
+            Facebook - UNEP
+        </a>
+
+        <a href="https://x.com/UNEP"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Visit UNEP on X">
+            X - UNEP
+        </a>
+
+        <a href="https://www.irena.org/"
+           target="_blank"
+           rel="noopener noreferrer">
+            International Renewable Energy Agency
+        </a>
+
+    </div>
+
+</div>
